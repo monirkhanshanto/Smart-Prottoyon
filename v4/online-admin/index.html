@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#145c52">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>মূল লগইন | স্মার্ট প্রত্যয়ন</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="admin.css">
+<script src="config.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+<div class="topline"><div class="container topline-inner"><span>স্মার্ট প্রত্যয়ন · কেন্দ্রীয় প্রশাসন</span><span class="topline-right" id="connectionStatus">সংযোগ যাচাই হচ্ছে</span></div></div>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-mark">SP</span><span class="brand-copy"><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></span></a><a class="btn btn-outline" href="../index.html">V4 প্রিভিউ হোম</a></div></header>
+<main class="inner-page">
+<div class="container"><p class="demo-note"><strong>TEST ONLY:</strong> এই উৎসের কনফিগারেশন ইচ্ছাকৃতভাবে খালি। পাবলিক ওয়েবসাইটে লগইন নিষ্ক্রিয়; বাস্তব পরিচয় বা ব্যক্তিগত তথ্য ব্যবহার করবেন না।</p></div>
+<section id="authArea" class="container login-layout">
+<div class="login-intro"><span class="section-kicker">কেন্দ্রীয় প্রশাসন</span><h1>মূল অ্যাডমিন<br><em>ড্যাশবোর্ডে প্রবেশ করুন।</em></h1><p>অনুমোদিত Super Admin অ্যাকাউন্ট দিয়ে ইউনিয়নের প্রাথমিক অনলাইন তালিকা পরিচালনা করুন।</p><div class="login-feature"><span>✓</span> Supabase Auth</div><div class="login-feature"><span>✓</span> দুই ধাপের যাচাই (MFA)</div><div class="login-feature"><span>✓</span> ডেটাবেজের অনুমতি ও অডিট লগ</div></div>
+<div class="login-card">
+<div class="login-card-head"><div class="login-avatar">SP</div><h2>Super Admin লগইন</h2><p>ডেমো পাসওয়ার্ড এখানে প্রযোজ্য নয়</p></div>
+<div class="setup-message" id="setupMessage" role="status">সেটআপ যাচাই হচ্ছে…</div>
+<form id="loginForm">
+<label class="field-label">ইমেইল<input disabled class="input-control" id="email" type="email" autocomplete="username" required placeholder="আপনার অনুমোদিত ইমেইল"></label>
+<label class="field-label">পাসওয়ার্ড</label><div class="password-wrap"><input disabled class="input-control" id="password" aria-label="পাসওয়ার্ড" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড"><button type="button" id="togglePassword" class="btn btn-light btn-small">দেখুন</button></div>
+<button type="submit" id="loginButton" class="btn btn-primary btn-large full-width" disabled>লগইন করুন →</button>
+</form>
+<div id="mfaPanel" class="hidden">
+<h3>দুই ধাপের যাচাই</h3>
+<p id="mfaInstruction">Authenticator অ্যাপের ৬ সংখ্যার কোড লিখুন।</p>
+<div id="enrollDetails" class="hidden"><img id="mfaQr" alt="Authenticator সেটআপ QR কোড" width="160" height="160"><p>স্ক্যান না হলে অ্যাপে এই সেটআপ কী লিখুন:</p><code id="mfaSecret"></code><p class="demo-note">কী বা QR কারও সঙ্গে শেয়ার করবেন না।</p></div>
+<form id="mfaForm"><label class="field-label">যাচাই কোড<input id="mfaCode" class="input-control" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000"></label><button type="submit" id="mfaButton" class="btn btn-primary full-width">যাচাই করুন</button></form>
+<button type="button" class="btn btn-light full-width" id="cancelMfa">লগআউট</button>
+</div>
+<p class="login-error" id="authError" role="alert" aria-live="polite"></p>
+<p class="demo-note">অনলাইন লগইনের ভিত্তি; নাগরিক আবেদন ও সনদ ইস্যু এখনো ডেমোতেই সীমিত।</p>
+</div>
+</section>
+<section id="dashboard" class="container hidden">
+<div class="dashboard-top"><div><span class="section-kicker">কেন্দ্রীয় প্রশাসন</span><h1>Super Admin ড্যাশবোর্ড</h1><p>অনলাইন ইউনিয়ন রেজিস্ট্রি · প্রাথমিক সেটআপ</p></div><div class="user-menu"><div class="user-avatar">SA</div><div><strong id="adminName"></strong><small>Super Admin · MFA যাচাইকৃত</small></div><button class="btn btn-light btn-small" id="logout">লগআউট</button></div></div>
+<div class="setup-message">এখানে শুধু ইউনিয়নের প্রাথমিক তথ্য পরিচালিত হয়। আবেদন, প্রিন্ট এবং QR যাচাইয়ের অনলাইন ডেটাবেজ এখনো যুক্ত হয়নি।</div>
+<div class="dashboard-stats"><div class="dash-stat"><small>মোট ইউনিয়ন</small><strong id="total">—</strong></div><div class="dash-stat"><small>সক্রিয়</small><strong id="activeCount">—</strong></div><div class="dash-stat"><small>অপেক্ষমাণ</small><strong id="pendingCount">—</strong></div><div class="dash-stat"><small>স্থগিত</small><strong id="suspendedCount">—</strong></div></div>
+<div class="form-card"><div class="dashboard-toolbar"><div><h2>ইউনিয়ন ব্যবস্থাপনা</h2><p>নতুন ইউনিয়ন অপেক্ষমাণ হিসেবে যোগ হবে।</p></div><button type="button" class="btn btn-outline btn-small" id="refresh">রিফ্রেশ</button></div>
+<form id="unionForm" class="admin-union-form"><label class="field-label">ইউনিয়ন পরিষদের নাম<input id="unionName" class="input-control" required maxlength="160"></label><label class="field-label">জেলা<input id="district" class="input-control" required maxlength="100"></label><label class="field-label">উপজেলা<input id="upazila" class="input-control" required maxlength="100"></label><button class="btn btn-primary" type="submit" id="addUnion">ইউনিয়ন যুক্ত করুন</button></form>
+<p id="dashboardMessage" class="admin-msg" role="status"></p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>ইউনিয়ন</th><th>জেলা / উপজেলা</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="unions"></tbody></table></div>
+</div>
+<div class="form-card admin-audit"><div class="dashboard-toolbar"><div><h2>সাম্প্রতিক কার্যক্রম</h2><p>সর্বশেষ ২০টি ইউনিয়ন রেজিস্ট্রি পরিবর্তন</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>ইউনিয়ন</th></tr></thead><tbody id="audit"></tbody></table></div></div>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div><p>অনলাইন অ্যাডমিন ভিত্তি · V4</p><small class="copyright">প্রাথমিক পরীক্ষামূলক সংস্করণ</small></div></footer>
+</body></html>

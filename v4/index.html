@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145c52">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>স্মার্ট প্রত্যয়ন | ইউনিয়ন পরিষদের ডিজিটাল সেবা</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>বাংলাদেশের ইউনিয়ন পরিষদের ডিজিটাল সেবা প্ল্যাটফর্ম</span>
+      <span class="topline-right"><span class="live-dot"></span> V4 · নিরাপদ ডিজাইন প্রিভিউ</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" data-page="homePage" aria-label="স্মার্ট প্রত্যয়ন হোম">
+        <span class="brand-mark">SP</span>
+        <span class="brand-copy">
+          <strong>স্মার্ট প্রত্যয়ন</strong>
+          <small>SMART PROTTOYON</small>
+        </span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="মেনু খুলুন">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#" class="nav-link active" data-page="homePage">হোম</a>
+        <a href="#" class="nav-link" data-page="servicesSection">সেবাসমূহ</a>
+        <a href="#" class="nav-link" data-page="trackPage">আবেদন ট্র্যাক</a>
+        <a href="#" class="nav-link" data-page="verifyPage">সনদ যাচাই</a>
+        <a href="#" class="nav-link" data-page="aboutSection">আমাদের সম্পর্কে</a>
+      </nav>
+      <button class="btn btn-outline header-login" data-page="staffLoginPage">কর্মকর্তা লগইন <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="homePage">
+      <div class="hero-wrap">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-icon">✦</span> ইউনিয়ন পরিষদের ডিজিটাল সেবা</div>
+            <h1>আপনার ইউনিয়নের<br><em>সেবার ডিজিটাল ভবিষ্যৎ।</em></h1>
+            <p class="hero-lead">আবেদন, অগ্রগতি ও সনদ ব্যবস্থাপনার পরিকল্পিত ডিজাইন দেখুন। এই প্রিভিউতে কোনো বাস্তব সরকারি সেবা চালু নেই।</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large" data-page="applyPage">আবেদন ফরম দেখুন <span>→</span></button>
+              <button class="btn btn-light btn-large" data-page="trackPage"><span class="btn-icon">⌕</span> আবেদনের অবস্থা</button>
+            </div>
+            <div class="hero-note"><span class="check-round">✓</span> শুধু ডিজাইন প্রিভিউ — ব্যক্তিগত তথ্য জমা দেওয়া যাবে না</div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-card-main">
+              <div class="mini-card-top"><span class="mini-seal">✓</span><span class="mini-status">ডিজিটাল সেবা</span></div>
+              <div class="document-illustration">
+                <div class="doc-emblem">SP</div>
+                <div class="doc-lines line-wide"></div>
+                <div class="doc-lines line-mid"></div>
+                <div class="doc-title-line"></div>
+                <div class="doc-lines"></div>
+                <div class="doc-lines line-wide"></div>
+                <div class="doc-sign-row"><span></span><span></span></div>
+              </div>
+              <div class="hero-card-footer"><span>আবেদন থেকে সনদ</span><strong>সহজ · দ্রুত · স্বচ্ছ</strong></div>
+            </div>
+            <div class="floating-chip chip-top"><span class="chip-icon">✓</span><span><b>অনলাইন আবেদন</b><small>অ্যাকাউন্ট ছাড়াই</small></span></div>
+            <div class="floating-chip chip-bottom"><span class="chip-icon chip-blue">⌕</span><span><b>আবেদন ট্র্যাকিং</b><small>যেকোনো সময়</small></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container quick-area">
+        <div class="quick-panel">
+          <div class="quick-heading">
+            <span class="quick-icon">⌕</span>
+            <div><h2>দ্রুত সেবা</h2><p>আপনার প্রয়োজনীয় সেবাটি বেছে নিন</p></div>
+          </div>
+          <div class="quick-controls">
+            <label class="field-label">ইউনিয়ন নির্বাচন করুন
+              <select id="quickUnion" class="input-control"></select>
+            </label>
+            <label class="field-label">সেবা নির্বাচন করুন
+              <select id="quickService" class="input-control"></select>
+            </label>
+            <button class="btn btn-primary quick-go" id="quickApplyBtn">ফরম দেখুন <span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-row">
+        <div class="stat-card"><span class="stat-icon">▦</span><div><strong id="statServices">২২+</strong><small>ডিজিটাল সেবা</small></div></div>
+        <div class="stat-card"><span class="stat-icon">⌂</span><div><strong id="statUnions">১</strong><small>ডেমো ইউনিয়ন</small></div></div>
+        <div class="stat-card"><span class="stat-icon">✓</span><div><strong id="statApproved">০</strong><small>বাস্তব আবেদন</small></div></div>
+        <div class="stat-card"><span class="stat-icon">◎</span><div><strong>বন্ধ</strong><small>অনলাইন আবেদন</small></div></div>
+      </div>
+
+      <section class="section-block" id="servicesSection">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="section-kicker">আমাদের সেবাসমূহ</span><h2>প্রয়োজনীয় সেবা, <em>এক জায়গায়</em></h2><p>নিচের তালিকা থেকে প্রস্তাবিত সেবার ফরমের ডিজাইন দেখুন।</p></div>
+            <button class="text-link" id="showAllServices">সব সেবা দেখুন <span>→</span></button>
+          </div>
+          <div class="service-grid" id="serviceGrid"></div>
+        </div>
+      </section>
+
+      <section class="how-section">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="section-kicker">সহজ আবেদন প্রক্রিয়া</span>
+            <h2>মাত্র কয়েকটি ধাপে <em>আপনার আবেদন</em></h2>
+            <p>পরিকল্পিত কার্যপ্রবাহ; এখনো আবেদন গ্রহণ করা হয় না।</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card"><span class="step-number">০১</span><div class="step-icon">▤</div><h3>সেবা নির্বাচন</h3><p>আপনার ইউনিয়ন ও প্রয়োজনীয় সনদ নির্বাচন করুন।</p></div>
+            <div class="step-card"><span class="step-number">০২</span><div class="step-icon">✎</div><h3>তথ্য দিয়ে আবেদন</h3><p>আবেদন ফরম পূরণ করে প্রয়োজনীয় তথ্য জমা দিন।</p></div>
+            <div class="step-card"><span class="step-number">০৩</span><div class="step-icon">⌕</div><h3>আবেদন ট্র্যাক</h3><p>প্রাপ্ত আবেদন নম্বর দিয়ে আবেদনের অবস্থা দেখুন।</p></div>
+            <div class="step-card"><span class="step-number">০৪</span><div class="step-icon">✓</div><h3>সনদ সংগ্রহ</h3><p>অনুমোদনের পর ইউনিয়ন পরিষদ থেকে সনদ সংগ্রহ করুন।</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" id="aboutSection">
+        <div class="container cta-inner">
+          <div><span class="section-kicker light-kicker">স্মার্ট প্রত্যয়ন</span><h2>সেবা হোক সহজ, <em>প্রক্রিয়া হোক স্বচ্ছ।</em></h2><p>একটি কেন্দ্রীয় প্ল্যাটফর্মে একাধিক ইউনিয়ন পরিষদের ডিজিটাল সেবা।</p></div>
+          <button class="btn btn-white btn-large" data-page="applyPage">আবেদন ফরম দেখুন <span>→</span></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- APPLICATION -->
+    <section class="page inner-page" id="applyPage">
+      <div class="container">
+        <div class="page-heading">
+          <div><span class="section-kicker">অনলাইন আবেদন</span><h1>আবেদন ফরম</h1><p>ডিজাইন প্রিভিউ — পরিচয়, মোবাইল, ঠিকানা বা কাগজপত্র দেওয়া নিষ্ক্রিয়।</p></div>
+          <button class="btn btn-light" data-page="homePage">← হোমে ফিরে যান</button>
+        </div>
+        <div class="form-layout">
+          <div role="group" class="form-card" id="applicationForm">
+            <div class="form-section-title"><span>১</span><div><h2>সেবা ও ইউনিয়নের তথ্য</h2><p>কোন সেবার জন্য আবেদন করছেন তা নির্বাচন করুন।</p></div></div>
+            <div class="form-grid">
+              <label class="field-label">বিভাগ <b>*</b><select class="input-control" id="division" required><option value="ময়মনসিংহ">ময়মনসিংহ</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option></select></label>
+              <label class="field-label">জেলা <b>*</b><select class="input-control" id="district" required><option value="ময়মনসিংহ">ময়মনসিংহ</option><option>ঢাকা</option><option>গাজীপুর</option><option>কুমিল্লা</option></select></label>
+              <label class="field-label">উপজেলা <b>*</b><select class="input-control" id="upazila" required><option value="গৌরীপুর">গৌরীপুর</option><option>ঈশ্বরগঞ্জ</option><option>ময়মনসিংহ সদর</option><option>ত্রিশাল</option></select></label>
+              <label class="field-label">ইউনিয়ন পরিষদ <b>*</b><select class="input-control" id="applicationUnion" required></select></label>
+              <label class="field-label full-span">আবেদনের সেবা <b>*</b><select class="input-control" id="applicationService" required></select></label>
+            </div>
+
+            <div class="form-section-title section-gap"><span>২</span><div><h2>আবেদনকারীর তথ্য</h2><p>এগুলো ভবিষ্যৎ ফরমের নমুনা ক্ষেত্র; তথ্য দেবেন না।</p></div></div>
+            <div class="form-grid">
+              <label class="field-label">আবেদনকারীর নাম (বাংলা) <b>*</b><input disabled class="input-control" id="applicantName" required placeholder="পূর্ণ নাম লিখুন"></label>
+              <label class="field-label">পিতার নাম <input disabled class="input-control" id="fatherName" placeholder="পিতার নাম"></label>
+              <label class="field-label">মাতার নাম <input disabled class="input-control" id="motherName" placeholder="মাতার নাম"></label>
+              <label class="field-label">জন্ম তারিখ <input disabled class="input-control" id="birthDate" type="date"></label>
+              <label class="field-label">মোবাইল নম্বর <b>*</b><input disabled class="input-control" id="mobileNumber" inputmode="numeric" pattern="01[0-9]{9}" maxlength="11" required placeholder="01XXXXXXXXX"></label>
+              <label class="field-label">জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর <input disabled class="input-control" id="identityNumber" placeholder="প্রযোজ্য নম্বর লিখুন"></label>
+              <div id="sidhlaAddressFields" class="form-grid full-span sidhla-address-fields">
+                <label class="field-label">গ্রাম <b>*</b><select class="input-control" id="appVillage" required></select></label>
+                <label class="field-label">ওয়ার্ড <b>*</b><select class="input-control" id="appWard" required></select></label>
+                <label class="field-label full-span">ডাকঘর <b>*</b><select class="input-control" id="appPostOffice" required></select></label>
+              </div>
+              <label class="field-label full-span"><span id="addressLabel">বর্তমান ঠিকানা *</span><textarea disabled class="input-control" id="applicantAddress" rows="3" placeholder="বাড়ি / অতিরিক্ত ঠিকানা"></textarea></label>
+              <label class="field-label full-span">আবেদনের কারণ / অতিরিক্ত তথ্য <textarea disabled class="input-control" id="applicationReason" rows="3" placeholder="প্রয়োজনীয় তথ্য লিখুন (যদি থাকে)"></textarea></label>
+            </div>
+
+            <div class="form-section-title section-gap"><span>৩</span><div><h2>প্রয়োজনীয় কাগজপত্র</h2><p>এই প্রিভিউতে ফাইল নির্বাচন নিষ্ক্রিয়।</p></div></div>
+            <label class="upload-box" for="documents">
+              <span class="upload-icon">↑</span><strong>কাগজপত্র নির্বাচন করুন</strong><small>ফাইল গ্রহণ বন্ধ</small>
+              <input disabled type="file" id="documents" multiple accept=".pdf,.jpg,.jpeg,.png">
+            </label>
+            <div id="fileList" class="file-list"></div>
+            <label class="consent-row"><input disabled type="checkbox" id="declaration" required><span>আমি ঘোষণা করছি যে, প্রদত্ত তথ্য আমার জানা মতে সঠিক।</span></label>
+            <div class="form-actions"><button type="button" class="btn btn-light" data-page="homePage">বাতিল</button><button type="submit" disabled class="btn btn-primary btn-large">আবেদন জমা দিন <span>→</span></button></div>
+            <p class="demo-note">ডিজাইন প্রিভিউ: এখানে কোনো তথ্য জমা, সংরক্ষণ বা সার্ভারে পাঠানো হয় না।</p>
+          </div>
+          <aside class="form-aside">
+            <div class="aside-card" id="unionProfileCard">
+              <h3>১০নং সিধলা ইউনিয়ন পরিষদ</h3>
+              <p>গৌরীপুর, ময়মনসিংহ</p>
+              <p><strong>প্রশাসক:</strong> নমুনা প্রশাসক<br><strong>ইউপি সচিব:</strong> নমুনা সচিব</p>
+              <p><strong id="profileWardCount">৯</strong> ওয়ার্ড · <strong id="profileVillageCount">২৭</strong> গ্রাম</p>
+              <p><strong>ডাকঘর:</strong> <span id="profilePostOffices"></span></p>
+            </div>
+            <div class="aside-card aside-green"><span class="aside-icon">✓</span><h3>অ্যাকাউন্ট ছাড়াই আবেদন</h3><p>পরিকল্পিত সুবিধা; ডেটা গ্রহণ ও পরিচয় যাচাই এখনো চালু হয়নি।</p></div>
+            <div class="aside-card"><h3>আবেদনের পর কী হবে?</h3><ul class="check-list"><li>একটি আবেদন নম্বর পাবেন।</li><li>নম্বর ও মোবাইল দিয়ে অবস্থা দেখতে পারবেন।</li><li>সচিব অথবা প্রশাসক/চেয়ারম্যান আবেদন অনুমোদন করতে পারবেন।</li><li>অনুমোদনের পর ইউনিয়ন পরিষদ থেকে সনদ সংগ্রহ করবেন।</li></ul></div>
+            <div class="aside-card fee-card"><span>৳</span><div><strong>ফি সংক্রান্ত তথ্য</strong><p>ফি সংক্রান্ত নিয়ম কর্তৃপক্ষ যাচাই করার পর জানানো হবে।</p></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK -->
+    <section class="page inner-page" id="trackPage">
+      <div class="container narrow-container">
+        <div class="page-heading centered"><span class="section-kicker">আবেদনের অগ্রগতি</span><h1>আবেদন ট্র্যাক করুন</h1><p>আবেদন ট্র্যাকিংয়ের ডিজাইন; এই সংস্করণে কোনো তথ্য গ্রহণ করা হয় না।</p></div>
+        <div role="group" class="lookup-card" id="trackForm">
+          <div class="lookup-symbol">⌕</div>
+          <label class="field-label">আবেদন নম্বর <b>*</b><input disabled class="input-control" id="trackId" required placeholder="যেমন: SP-20261220-1001"></label>
+          <label class="field-label">আবেদনকারীর মোবাইল নম্বর <b>*</b><input disabled class="input-control" id="trackMobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></label>
+          <button class="btn btn-primary btn-large full-width" type="submit" disabled>আবেদনের অবস্থা দেখুন <span>→</span></button>
+          <p class="privacy-hint">আপনার আবেদনের তথ্য সুরক্ষিত রাখতে আবেদন নম্বর ও মোবাইল—দুটিই প্রয়োজন।</p>
+        </div>
+        <div id="trackResult" class="result-slot"></div>
+      </div>
+    </section>
+
+    <!-- VERIFY -->
+    <section class="page inner-page" id="verifyPage">
+      <div class="container narrow-container">
+        <div class="page-heading centered"><span class="section-kicker">সনদের সত্যতা যাচাই</span><h1>সনদ যাচাই করুন</h1><p>সনদ যাচাইয়ের ডিজাইন; কোনো বাস্তব সনদ যাচাই করা হয় না।</p></div>
+        <div role="group" class="lookup-card" id="verifyForm">
+          <div class="lookup-symbol verify-symbol">✓</div>
+          <label class="field-label">সনদ যাচাই নম্বর <b>*</b><input disabled class="input-control" id="verifyId" required placeholder="যেমন: SP-CERT-2026-1001"></label>
+          <button class="btn btn-primary btn-large full-width" type="submit" disabled>যাচাই করুন <span>→</span></button>
+          <p class="privacy-hint" id="verifyHint">সনদ যাচাই বন্ধ আছে।</p>
+        </div>
+        <div id="verifyResult" class="result-slot"></div>
+      </div>
+    </section>
+
+    <!-- STAFF LOGIN -->
+    <section class="page inner-page" id="staffLoginPage">
+      <div class="container login-layout">
+        <div class="login-intro">
+          <span class="section-kicker">কর্মকর্তা প্রবেশ</span>
+          <h1>সেবা ব্যবস্থাপনা<br><em>ড্যাশবোর্ডে প্রবেশ করুন।</em></h1>
+          <p>পরিকল্পিত ইউনিয়নভিত্তিক ব্যবস্থাপনা। পাবলিক প্রিভিউতে কোনো কর্মকর্তা লগইন নেই।</p>
+          <div class="login-feature"><span>✓</span> ইউনিয়নভিত্তিক আলাদা অ্যাক্সেস</div>
+          <div class="login-feature"><span>✓</span> দায়িত্ব অনুযায়ী অনুমতি</div>
+          <div class="login-feature"><span>✓</span> আবেদন ও অনুমোদনের ইতিহাস</div>
+        </div>
+        <div class="login-card"><div class="login-card-head"><div class="login-avatar">SP</div><h2>কর্মকর্তা প্যানেল</h2><p>শুধু বিচ্ছিন্ন পরীক্ষামূলক পরিবেশের জন্য</p></div><p class="demo-note">এই প্রিভিউতে কোনো লগইন বা পাসওয়ার্ড গ্রহণ করা হয় না। পুরোনো ব্রাউজারভিত্তিক লগইন সরানো হয়েছে।</p><a class="btn btn-outline full-width" href="online-admin/staff.html">কর্মকর্তা পরীক্ষার পৃষ্ঠা →</a><a class="btn btn-outline full-width" href="online-admin/index.html">কেন্দ্রীয় প্রশাসন পরীক্ষার পৃষ্ঠা →</a></div>
+      </div>
+    </section>
+
+    </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div>
+      <p>এক প্ল্যাটফর্মে সকল ইউনিয়নের ডিজিটাল সেবা।</p>
+      <div class="footer-links"><a href="#" data-page="trackPage">আবেদন ট্র্যাক</a><a href="#" data-page="verifyPage">সনদ যাচাই</a><a href="#" data-page="staffLoginPage">কর্মকর্তা লগইন</a></div>
+      <small class="copyright">© ২০২৬ স্মার্ট প্রত্যয়ন · V4 ডিজাইন প্রিভিউ · বাস্তব সরকারি সেবা নয়</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/union-profile.js"></script>
+  
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
