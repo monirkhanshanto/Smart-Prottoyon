@@ -1,12 +1,15 @@
-# V4 import verification
+# V4 staging verification
 
-- 24 source files prepared from the V4 archive, with a read-only preview instead of legacy browser authentication.
-- PASS: Node.js syntax checks for every JavaScript file.
-- PASS: HTML ID uniqueness, JavaScript element references and local CSS/JS asset references for all three principal pages.
-- PASS: no input/textarea or submission button enabled on the citizen preview; no HTML form elements or browser storage/network APIs in its JavaScript.
-- PASS: no original shared demo password, concrete test account UID, old project coordinates/key or original officer names in the imported tree.
-- NOT RUN: browser interaction/responsive test; local Chromium executable unavailable in the test environment.
-- NOT RUN: live Supabase Auth, MFA, JWT/RLS, tenant isolation, SQL execution or production integration.
-- The source archive is removed from the branch's current tree, but can remain in Git history. No history rewrite has been performed.
+- Imported sanitized V4 source and kept the public main branch unchanged.
+- Added public citizen application and tracking UI; it stays disabled until the public directory/service RPCs and public-applications Edge Function health check succeed.
+- Added live application schema proposal (009), read-only structural verification (010), and server-side rate-limited submission/tracking.
+- Added Super Admin staff invitation and enable/disable workflow. Invitees set their own password and then complete MFA enrollment/verification.
+- Added union-scoped staff dashboard; Entrepreneur is read-only, while Secretary and Administrator can independently review, approve or reject.
+- PASS: browser JavaScript syntax checks in the authoring runtime.
+- PASS: HTML ID references, duplicate ID, form balance and local asset checks in the authoring runtime.
+- PENDING: GitHub Actions Deno type-check and SQL parser workflow run.
+- NOT RUN: SQL 009 execution, Edge Function deployment, SMTP/invite redirect, live public submission/tracking, JWT/AAL2/RLS tenant-isolation tests, browser interaction, backup/restore.
+- File uploads remain disabled until Storage security/retention controls are designed.
+- Certificate issuance, print layout and QR verification remain separate pending work.
 
-This is staging source, not an operational government service.
+This is a staging implementation, not an operational government service.
