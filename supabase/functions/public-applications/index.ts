@@ -1,5 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
+// Release intentionally blocked until a separate authorized deployment review.
+const releaseBlocked: boolean = true;
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const pepper = Deno.env.get("SP_TRACKING_PEPPER") ?? serviceKey;
@@ -157,6 +159,7 @@ Deno.serve(async req => {
   const origin = req.headers.get("origin") ?? "";
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST" || !allowedOrigins.has(origin)) return reply(origin, 403, { ok: false, message: "অনুমোদিত অনুরোধ নয়।" });
+  if (releaseBlocked) return reply(origin, 503, { ok: false, message: "লাইভ আবেদন বন্ধ। নমুনা কর্মক্ষেত্র ব্যবহার করুন।" });
   if (!supabaseUrl || !serviceKey || pepper.length < 32)
     return reply(origin, 503, { ok: false, message: "সার্ভার কনফিগারেশন সম্পূর্ণ হয়নি।" });
   try {

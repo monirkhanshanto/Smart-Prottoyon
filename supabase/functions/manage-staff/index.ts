@@ -1,5 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
+// Release intentionally blocked until a separate authorized deployment review.
+const releaseBlocked: boolean = true;
 const url = Deno.env.get("SUPABASE_URL") ?? "";
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -97,7 +99,8 @@ async function handle(body: Record<string, unknown>) {
 
   if (body.action === "set_enabled") {
     const userId = String(body.user_id ?? "");
-    const enabled = body.enabled === true;
+    if (typeof body.enabled !== "boolean") return { ok: false, status: 400, message: "সক্রিয় অবস্থা সঠিক নয়।" };
+    const enabled = body.enabled;
     if (!validUuid(userId)) return { ok: false, status: 400, message: "কর্মকর্তা নির্বাচন সঠিক নয়।" };
     const { data: target, error: targetError } = await admin.from("sp_staff")
       .select("user_id,role").eq("user_id", userId).maybeSingle();
@@ -136,6 +139,7 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST" || !allowedOrigins.has(origin))
     return reply(origin, 403, { ok: false, message: "অনুমোদিত অনুরোধ নয়।" });
+  if (releaseBlocked) return reply(origin, 503, { ok: false, message: "বাস্তব অ্যাকাউন্ট ব্যবস্থাপনা বন্ধ।" });
   try {
     await authorize(req);
     const body = await req.json();

@@ -4,10 +4,10 @@ const SIDHLA = {
   "division": "ময়মনসিংহ",
   "district": "ময়মনসিংহ",
   "upazila": "গৌরীপুর",
-  "administrator": "মাহফুজ ইবনে আয়ুব",
+  "administrator": "নমুনা প্রশাসক",
   "administratorTitle": "প্রশাসক",
-  "administratorOtherTitle": "উপজেলা সমাজসেবা অফিসার, গৌরীপুর",
-  "secretary": "মোঃ সুজন মিয়া",
+  "administratorOtherTitle": "পরীক্ষামূলক প্রোফাইল",
+  "secretary": "নমুনা সচিব",
   "wardCount": 9,
   "villages": [
     "সিধলা চারআনী",

@@ -186,8 +186,7 @@
       const code=document.createElement("strong"); code.className="application-number"; code.textContent=data.application_no;
       box.append(heading,para,code); box.classList.remove("hidden");
       setText("applicationMessage","আবেদন সফলভাবে জমা হয়েছে।");
-      $("applicationForm").querySelectorAll("input,select,textarea,button").forEach(el=>{ if(el.id!=="submitApplication") el.disabled=true; });
-      button.disabled=true;
+      button.disabled=false;
     } catch (error) {
       setText("applicationMessage",error.message || "আবেদন জমা হয়নি। আবার চেষ্টা করুন।");
       button.disabled=false;
@@ -212,7 +211,7 @@
       addLine(card,"অবস্থা:",statusNames[a.status] || a.status);
       addLine(card,"জমার তারিখ:",new Date(a.created_at).toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));
       addLine(card,"সর্বশেষ পরিবর্তন:",new Date(a.updated_at).toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));
-      box.append(card);
+      box.append(card); box.classList.remove("hidden");
     } catch (error) {
       resultMessage($("trackResult"),error.message || "তথ্য পাওয়া যায়নি।",true);
     } finally { button.disabled=false; }
@@ -220,7 +219,7 @@
   async function initialize() {
     renderServices();
     if (!validConfig(window.SP_CONFIG)) {
-      setReady(false,"অনলাইন আবেদন চালু হয়নি — Supabase কনফিগারেশন প্রয়োজন।");
+      setReady(false,"লাইভ আবেদন বন্ধ — নমুনা কর্মক্ষেত্রে পরীক্ষা করুন।");
       return;
     }
     try {

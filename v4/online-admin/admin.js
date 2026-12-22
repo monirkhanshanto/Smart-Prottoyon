@@ -241,8 +241,8 @@
   for(const event of ["pointerdown","keydown"])document.addEventListener(event,touch,{passive:true});
   async function init() {
     if(!validConfig(window.SP_CONFIG)) {
-      setText("connectionStatus","Supabase সংযুক্ত নয়");
-      setText("setupMessage","Supabase কনফিগারেশন পাওয়া যায়নি।");return;
+      setText("connectionStatus","লাইভ লগইন বন্ধ");
+      setText("setupMessage","নমুনা কর্মক্ষেত্রে ইউজার ব্যবস্থাপনা পরীক্ষা করুন।");return;
     }
     if(!secureOrigin()) {
       setText("connectionStatus","নিরাপদ HTTPS প্রয়োজন");

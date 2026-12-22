@@ -1,15 +1,8 @@
 # V4 staging verification
 
-- Imported sanitized V4 source and kept the public main branch unchanged.
-- Added public citizen application and tracking UI; it stays disabled until the public directory/service RPCs and public-applications Edge Function health check succeed.
-- Added live application schema proposal (009), read-only structural verification (010), and server-side rate-limited submission/tracking.
-- Added Super Admin staff invitation and enable/disable workflow. Invitees set their own password and then complete MFA enrollment/verification.
-- Added union-scoped staff dashboard; Entrepreneur is read-only, while Secretary and Administrator can independently review, approve or reject.
-- PASS: browser JavaScript syntax checks in the authoring runtime.
-- PASS: HTML ID references, duplicate ID, form balance and local asset checks in the authoring runtime.
-- PENDING: GitHub Actions Deno type-check and SQL parser workflow run.
-- NOT RUN: SQL 009 execution, Edge Function deployment, SMTP/invite redirect, live public submission/tracking, JWT/AAL2/RLS tenant-isolation tests, browser interaction, backup/restore.
-- File uploads remain disabled until Storage security/retention controls are designed.
-- Certificate issuance, print layout and QR verification remain separate pending work.
-
-This is a staging implementation, not an operational government service.
+- Prior GitHub Actions run for 060f190: passed JS syntax, Edge Function type checking, HTML/static/SQL parser checks.
+- Fixed staff RPC action mismatch (approve/reject), repeated submissions, tracking result visibility, and strict enable/disable validation.
+- Added offline synthetic workspace: model unit tests passed for 22 service options, tracking, role restrictions, union isolation, terminal decisions, sample user create/edit/disable/enable and rejection.
+- Browser execution: local Chromium installation is incomplete, so an interactive test is not yet verified.
+- Real browser config is blank and both proposed Edge Functions are release-blocked. No SQL migrations were executed, no emails sent, no production data accessed and no legal certificates issued.
+- Live JWT/RLS/MFA, invitation delivery, backend integration, privacy/retention and backup/restore checks remain pending.

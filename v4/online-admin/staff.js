@@ -243,7 +243,7 @@
   }
   async function transition(row,action,reason=null) {
     if(busy||!isOfficer(staff)||!["pending","reviewed"].includes(row.status))return;
-    if(!["approved","rejected","review"].includes(action))return;
+    if(!["approve","reject","review"].includes(action))return;
     await operation(async version=>{
       const {profile}=await currentAccess(version);
       if(!isOfficer(profile))throw new UserMessage("এই কার্যক্রমের অনুমতি নেই।");
@@ -257,7 +257,7 @@
   }
   function approve(row) {
     if(!busy&&isOfficer(staff)&&confirm("আবেদন "+row.application_no+" অনুমোদন করবেন?"))
-      void transition(row,"approved");
+      void transition(row,"approve");
   }
   function review(row) {
     if(!busy&&isOfficer(staff)&&confirm("আবেদনটি পর্যালোচিত হিসেবে চিহ্নিত করবেন?"))
@@ -292,7 +292,7 @@
   $("statusFilter").addEventListener("change",()=>{if(!busy&&staff){closeDecision();renderApplications();}});
   $("cancelDecision").addEventListener("click",closeDecision);
   $("rejectForm").addEventListener("submit",e=>{
-    e.preventDefault();if(decision&&isOfficer(staff))void transition(decision,"rejected",$("rejectReason").value.trim());
+    e.preventDefault();if(decision&&isOfficer(staff))void transition(decision,"reject",$("rejectReason").value.trim());
   });
   for(const event of ["pointerdown","keydown"])document.addEventListener(event,touch,{passive:true});
   function isInviteFlow() { return new URLSearchParams(location.search).get("invite")==="1"; }
@@ -322,8 +322,8 @@
       set("setupMessage","HTTPS ওয়েবসাইট অথবা localhost থেকে কর্মকর্তা প্যানেল খুলুন।");return;
     }
     if(!validConfig(window.SP_CONFIG)) {
-      set("connectionStatus","Supabase সংযুক্ত নয়");
-      set("setupMessage","Supabase কনফিগারেশন পাওয়া যায়নি।");return;
+      set("connectionStatus","লাইভ লগইন বন্ধ");
+      set("setupMessage","নমুনা কর্মক্ষেত্রে কোনো বাস্তব অ্যাকাউন্ট ছাড়াই পরীক্ষা করুন।");return;
     }
     try {
       await loadSdk();

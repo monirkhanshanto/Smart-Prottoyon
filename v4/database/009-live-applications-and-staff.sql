@@ -1,5 +1,5 @@
 -- Smart Prottoyon: additive live citizen-application foundation.
--- Run ONCE, after V4 migrations 001-008, in the dedicated project only.
+-- PROPOSAL ONLY: do not execute in an existing project.
 -- Does not modify the existing TEST-ONLY tables or delete any records.
 begin;
 
@@ -17,15 +17,7 @@ begin
 end
 $$;
 
--- Restore the first union's user-provided officer display details.
-update public.sp_unions
-set administrator_name = 'মাহফুজ ইবনে আয়ুব',
-    administrator_title = 'প্রশাসক',
-    administrator_other_title = 'উপজেলা সমাজসেবা অফিসার, গৌরীপুর',
-    secretary_name = 'মোঃ সুজন মিয়া'
-where name = '১০নং সিধলা ইউনিয়ন পরিষদ'
-  and district = 'ময়মনসিংহ'
-  and upazila = 'গৌরীপুর';
+-- Existing union profile records are deliberately left unchanged.
 
 create table public.sp_applications (
   id uuid primary key default gen_random_uuid(),

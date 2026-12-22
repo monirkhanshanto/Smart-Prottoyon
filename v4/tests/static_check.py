@@ -30,6 +30,7 @@ class AuditParser(HTMLParser):
 
 pairs = [
     ("v4/index.html", "v4/assets/js/app.js"),
+    ("v4/sample-workspace.html", "v4/assets/js/sample-workspace-ui.js"),
     ("v4/online-admin/index.html", "v4/online-admin/admin.js"),
     ("v4/online-admin/staff.html", "v4/online-admin/staff.js"),
 ]
@@ -62,7 +63,9 @@ for sql_path in [
         failed.append(f"{sql_path.name}: SQL parse error: {exc}")
 
 config = (ROOT / "v4/online-admin/config.js").read_text(encoding="utf-8")
-if "SUPABASE_SERVICE_ROLE_KEY" in config or "sb_secret_" in config.lower() or re.search(r"service_role\\s*[:=]", config, re.I):
+if not re.search(r'url:\s*""\s*,\s*publishableKey:\s*""', config):
+    failed.append("Development browser config must stay disconnected")
+if "SUPABASE_SERVICE_ROLE_KEY" in config or "sb_secret_" in config.lower() or re.search(r"service_role\s*[:=]", config, re.I):
     failed.append("Browser config must never contain a service-role credential")
 
 for path in [

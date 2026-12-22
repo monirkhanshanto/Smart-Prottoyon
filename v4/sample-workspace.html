@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>স্মার্ট প্রত্যয়ন — নমুনা কর্মক্ষেত্র</title>
+<link rel="stylesheet" href="assets/css/sample-workspace.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark">SP</span><span>স্মার্ট প্রত্যয়ন<small>SMART PROTTOYON</small></span></a><a href="index.html">← হোম</a></header>
+<main>
+<div class="intro"><p class="eyebrow">TEST ONLY · স্থানীয় কর্মক্ষেত্র</p><h1>আবেদন ও ইউজার পরীক্ষা</h1><p>বাস্তব ব্যক্তির তথ্য, ইমেইল, পাসওয়ার্ড বা সনদ ছাড়াই পুরো প্রক্রিয়া দেখুন। সব নমুনা একই ব্রাউজারে থাকে; এটি নিরাপদ বাস্তব লগইন বা সরকারি সেবা নয়।</p></div>
+<nav aria-label="পরীক্ষার বিভাগ"><button type="button" data-view="apply" aria-selected="true">নমুনা আবেদন</button><button type="button" data-view="track" aria-selected="false">ট্র্যাকিং</button><button type="button" data-view="staff" aria-selected="false">কর্মকর্তা প্যানেল</button><button type="button" data-view="admin" aria-selected="false">ইউজার ব্যবস্থাপনা</button></nav>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="view-apply" class="panel"><h2>নতুন নমুনা আবেদন</h2><form id="applyForm"><div class="fields"><label>নমুনা ইউনিয়ন<select id="applyUnion"></select></label><label>সেবা<select id="service"></select></label></div><label class="check"><input id="declare" type="checkbox" required> আমি শুধু একটি কাল্পনিক আবেদন তৈরি করছি।</label><button type="submit" class="primary">নমুনা জমা দিন</button></form><div id="receipt" class="receipt" hidden></div></section>
+<section id="view-track" class="panel" hidden><h2>নমুনা আবেদন ট্র্যাক করুন</h2><form id="trackForm"><div class="fields"><label>TEST আবেদন নম্বর<input id="trackId" required pattern="TEST-[A-Fa-f0-9]{16}" maxlength="21" placeholder="TEST-..." autocomplete="off"></label><label>নমুনা ট্র্যাকিং কোড<input id="trackPin" required pattern="[A-Fa-f0-9]{12}" maxlength="12" autocomplete="off"></label></div><button type="submit" class="primary">অবস্থা দেখুন</button></form><div id="trackResult" class="receipt" hidden></div></section>
+<section id="view-staff" class="panel" hidden><h2>কর্মকর্তা প্যানেল</h2><p class="muted">এখানে পরিচয় নির্বাচন করা শুধু ভূমিকার অনুকরণ; আসল প্রমাণীকরণ নয়।</p><label>সক্রিয় নমুনা কর্মকর্তা<select id="staffUser"></select></label><p id="staffScope" class="muted"></p><div class="stats" id="stats"></div><label>অবস্থা<select id="statusFilter"><option value="">সব আবেদন</option></select></label><div class="scroll"><table><thead><tr><th>আবেদন</th><th>সেবা</th><th>অবস্থা</th><th>সিদ্ধান্ত</th></tr></thead><tbody id="appRows"></tbody></table></div><h3>নমুনা কার্যক্রম</h3><div class="scroll"><table><thead><tr><th>আবেদন</th><th>ভূমিকা</th><th>অবস্থা</th></tr></thead><tbody id="auditRows"></tbody></table></div></section>
+<section id="view-admin" class="panel" hidden><h2>নমুনা ইউজার ব্যবস্থাপনা</h2><p class="muted">Super Admin ভূমিকার নমুনা। কোনো ইমেইল আমন্ত্রণ বা বাস্তব অ্যাকাউন্ট তৈরি হয় না।</p><form id="userForm"><div class="fields"><label>ভূমিকা<select id="userRole"></select></label><label>ইউনিয়ন<select id="userUnion"></select></label></div><button class="primary" type="submit" id="saveUser">নমুনা ইউজার যোগ করুন</button><button type="button" id="cancelEdit" hidden>সম্পাদনা বাতিল</button></form><div class="scroll"><table><thead><tr><th>ইউজার</th><th>ভূমিকা</th><th>ইউনিয়ন</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<footer><button type="button" class="reset" id="reset">সব নমুনা ডেটা রিসেট</button><small>কোনো সরকারি সনদ, QR বা প্রিন্ট তৈরি হয় না।</small></footer>
+</main><script src="assets/js/sample-workspace.js"></script><script src="assets/js/sample-workspace-ui.js"></script>
+</body></html>
