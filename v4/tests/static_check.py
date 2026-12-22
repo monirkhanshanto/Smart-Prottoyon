@@ -62,7 +62,7 @@ for sql_path in [
         failed.append(f"{sql_path.name}: SQL parse error: {exc}")
 
 config = (ROOT / "v4/online-admin/config.js").read_text(encoding="utf-8")
-if "service_role" in config.lower() or "SUPABASE_SERVICE_ROLE_KEY" in config:
+if "SUPABASE_SERVICE_ROLE_KEY" in config or "sb_secret_" in config.lower() or re.search(r"service_role\\s*[:=]", config, re.I):
     failed.append("Browser config must never contain a service-role credential")
 
 for path in [
