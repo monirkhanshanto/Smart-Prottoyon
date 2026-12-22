@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#145c52">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>স্মার্ট প্রত্যয়ন | ইউনিয়ন পরিষদের ডিজিটাল সেবা</title>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -13,7 +13,7 @@
   <div class="topline">
     <div class="container topline-inner">
       <span>বাংলাদেশের ইউনিয়ন পরিষদের ডিজিটাল সেবা প্ল্যাটফর্ম</span>
-      <span class="topline-right"><span class="live-dot"></span> V4 · নিরাপদ ডিজাইন প্রিভিউ</span>
+      <span class="topline-right"><span class="live-dot"></span> <span id="connectionStatus">অনলাইন আবেদন সংযোগ যাচাই হচ্ছে</span></span>
     </div>
   </div>
 
@@ -46,12 +46,12 @@
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-icon">✦</span> ইউনিয়ন পরিষদের ডিজিটাল সেবা</div>
             <h1>আপনার ইউনিয়নের<br><em>সেবার ডিজিটাল ভবিষ্যৎ।</em></h1>
-            <p class="hero-lead">আবেদন, অগ্রগতি ও সনদ ব্যবস্থাপনার পরিকল্পিত ডিজাইন দেখুন। এই প্রিভিউতে কোনো বাস্তব সরকারি সেবা চালু নেই।</p>
+            <p class="hero-lead">আবেদন করুন, অগ্রগতি দেখুন এবং ইউনিয়ন পরিষদের সেবা সম্পর্কে জানুন।</p>
             <div class="hero-actions">
               <button class="btn btn-primary btn-large" data-page="applyPage">আবেদন ফরম দেখুন <span>→</span></button>
               <button class="btn btn-light btn-large" data-page="trackPage"><span class="btn-icon">⌕</span> আবেদনের অবস্থা</button>
             </div>
-            <div class="hero-note"><span class="check-round">✓</span> শুধু ডিজাইন প্রিভিউ — ব্যক্তিগত তথ্য জমা দেওয়া যাবে না</div>
+            <div class="hero-note"><span class="check-round">✓</span> নাগরিক অ্যাকাউন্ট ছাড়াই আবেদন করা যাবে</div>
           </div>
           <div class="hero-visual">
             <div class="hero-orbit orbit-one"></div>
@@ -115,7 +115,7 @@
           <div class="section-heading centered">
             <span class="section-kicker">সহজ আবেদন প্রক্রিয়া</span>
             <h2>মাত্র কয়েকটি ধাপে <em>আপনার আবেদন</em></h2>
-            <p>পরিকল্পিত কার্যপ্রবাহ; এখনো আবেদন গ্রহণ করা হয় না।</p>
+            <p>সেবা নির্বাচন থেকে আবেদন জমা ও অগ্রগতি পর্যবেক্ষণ।</p>
           </div>
           <div class="steps-grid">
             <div class="step-card"><span class="step-number">০১</span><div class="step-icon">▤</div><h3>সেবা নির্বাচন</h3><p>আপনার ইউনিয়ন ও প্রয়োজনীয় সনদ নির্বাচন করুন।</p></div>
@@ -138,11 +138,12 @@
     <section class="page inner-page" id="applyPage">
       <div class="container">
         <div class="page-heading">
-          <div><span class="section-kicker">অনলাইন আবেদন</span><h1>আবেদন ফরম</h1><p>ডিজাইন প্রিভিউ — পরিচয়, মোবাইল, ঠিকানা বা কাগজপত্র দেওয়া নিষ্ক্রিয়।</p></div>
+          <div><span class="section-kicker">অনলাইন আবেদন</span><h1>আবেদন ফরম</h1><p>সঠিক তথ্য দিয়ে আবেদন জমা দিন। আবেদন নম্বর সংরক্ষণ করুন।</p></div>
           <button class="btn btn-light" data-page="homePage">← হোমে ফিরে যান</button>
         </div>
         <div class="form-layout">
-          <div role="group" class="form-card" id="applicationForm">
+          <form class="form-card" id="applicationForm">
+            <label class="hp-field" aria-hidden="true">Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
             <div class="form-section-title"><span>১</span><div><h2>সেবা ও ইউনিয়নের তথ্য</h2><p>কোন সেবার জন্য আবেদন করছেন তা নির্বাচন করুন।</p></div></div>
             <div class="form-grid">
               <label class="field-label">বিভাগ <b>*</b><select class="input-control" id="division" required><option value="ময়মনসিংহ">ময়মনসিংহ</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option></select></label>
@@ -152,42 +153,44 @@
               <label class="field-label full-span">আবেদনের সেবা <b>*</b><select class="input-control" id="applicationService" required></select></label>
             </div>
 
-            <div class="form-section-title section-gap"><span>২</span><div><h2>আবেদনকারীর তথ্য</h2><p>এগুলো ভবিষ্যৎ ফরমের নমুনা ক্ষেত্র; তথ্য দেবেন না।</p></div></div>
+            <div class="form-section-title section-gap"><span>২</span><div><h2>আবেদনকারীর তথ্য</h2><p>আবেদনকারীর সঠিক তথ্য দিন। ভুল তথ্য দিলে আবেদন বাতিল হতে পারে।</p></div></div>
             <div class="form-grid">
-              <label class="field-label">আবেদনকারীর নাম (বাংলা) <b>*</b><input disabled class="input-control" id="applicantName" required placeholder="পূর্ণ নাম লিখুন"></label>
-              <label class="field-label">পিতার নাম <input disabled class="input-control" id="fatherName" placeholder="পিতার নাম"></label>
-              <label class="field-label">মাতার নাম <input disabled class="input-control" id="motherName" placeholder="মাতার নাম"></label>
-              <label class="field-label">জন্ম তারিখ <input disabled class="input-control" id="birthDate" type="date"></label>
-              <label class="field-label">মোবাইল নম্বর <b>*</b><input disabled class="input-control" id="mobileNumber" inputmode="numeric" pattern="01[0-9]{9}" maxlength="11" required placeholder="01XXXXXXXXX"></label>
-              <label class="field-label">জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর <input disabled class="input-control" id="identityNumber" placeholder="প্রযোজ্য নম্বর লিখুন"></label>
+              <label class="field-label">আবেদনকারীর নাম (বাংলা) <b>*</b><input class="input-control" id="applicantName" required placeholder="পূর্ণ নাম লিখুন"></label>
+              <label class="field-label">পিতার নাম <input class="input-control" id="fatherName" placeholder="পিতার নাম"></label>
+              <label class="field-label">মাতার নাম <input class="input-control" id="motherName" placeholder="মাতার নাম"></label>
+              <label class="field-label">জন্ম তারিখ <input class="input-control" id="birthDate" type="date"></label>
+              <label class="field-label">মোবাইল নম্বর <b>*</b><input class="input-control" id="mobileNumber" inputmode="numeric" pattern="01[3-9][0-9]{8}" maxlength="11" required placeholder="01XXXXXXXXX"></label>
+              <label class="field-label">জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর <input class="input-control" id="identityNumber" placeholder="প্রযোজ্য নম্বর লিখুন"></label>
               <div id="sidhlaAddressFields" class="form-grid full-span sidhla-address-fields">
                 <label class="field-label">গ্রাম <b>*</b><select class="input-control" id="appVillage" required></select></label>
                 <label class="field-label">ওয়ার্ড <b>*</b><select class="input-control" id="appWard" required></select></label>
                 <label class="field-label full-span">ডাকঘর <b>*</b><select class="input-control" id="appPostOffice" required></select></label>
               </div>
-              <label class="field-label full-span"><span id="addressLabel">বর্তমান ঠিকানা *</span><textarea disabled class="input-control" id="applicantAddress" rows="3" placeholder="বাড়ি / অতিরিক্ত ঠিকানা"></textarea></label>
-              <label class="field-label full-span">আবেদনের কারণ / অতিরিক্ত তথ্য <textarea disabled class="input-control" id="applicationReason" rows="3" placeholder="প্রয়োজনীয় তথ্য লিখুন (যদি থাকে)"></textarea></label>
+              <label class="field-label full-span"><span id="addressLabel">বর্তমান ঠিকানা *</span><textarea class="input-control" id="applicantAddress" rows="3" required placeholder="বাড়ি / অতিরিক্ত ঠিকানা"></textarea></label>
+              <label class="field-label full-span">আবেদনের কারণ / অতিরিক্ত তথ্য <textarea class="input-control" id="applicationReason" rows="3" placeholder="প্রয়োজনীয় তথ্য লিখুন (যদি থাকে)"></textarea></label>
             </div>
 
-            <div class="form-section-title section-gap"><span>৩</span><div><h2>প্রয়োজনীয় কাগজপত্র</h2><p>এই প্রিভিউতে ফাইল নির্বাচন নিষ্ক্রিয়।</p></div></div>
+            <div class="form-section-title section-gap"><span>৩</span><div><h2>প্রয়োজনীয় কাগজপত্র</h2><p>ফাইল আপলোড এখনো চালু হয়নি; প্রয়োজনীয় কাগজপত্র ইউনিয়ন পরিষদে জমা দিন।</p></div></div>
             <label class="upload-box" for="documents">
               <span class="upload-icon">↑</span><strong>কাগজপত্র নির্বাচন করুন</strong><small>ফাইল গ্রহণ বন্ধ</small>
               <input disabled type="file" id="documents" multiple accept=".pdf,.jpg,.jpeg,.png">
             </label>
             <div id="fileList" class="file-list"></div>
-            <label class="consent-row"><input disabled type="checkbox" id="declaration" required><span>আমি ঘোষণা করছি যে, প্রদত্ত তথ্য আমার জানা মতে সঠিক।</span></label>
-            <div class="form-actions"><button type="button" class="btn btn-light" data-page="homePage">বাতিল</button><button type="submit" disabled class="btn btn-primary btn-large">আবেদন জমা দিন <span>→</span></button></div>
-            <p class="demo-note">ডিজাইন প্রিভিউ: এখানে কোনো তথ্য জমা, সংরক্ষণ বা সার্ভারে পাঠানো হয় না।</p>
-          </div>
+            <label class="consent-row"><input type="checkbox" id="declaration" required><span>আমি ঘোষণা করছি যে, প্রদত্ত তথ্য আমার জানা মতে সঠিক।</span></label>
+            <div class="form-actions"><button type="button" class="btn btn-light" data-page="homePage">বাতিল</button><button type="submit" id="submitApplication" disabled class="btn btn-primary btn-large">আবেদন জমা দিন <span>→</span></button></div>
+            <p class="demo-note">সংযুক্তি আপাতত গ্রহণ করা হচ্ছে না। প্রয়োজনীয় কাগজপত্র পরে ইউনিয়ন পরিষদে জমা দিন।</p>
+          <div id="applicationResult" class="result-slot hidden" aria-live="polite"></div>
+            <p id="applicationMessage" class="admin-msg" role="status" aria-live="polite"></p>
+          </form>
           <aside class="form-aside">
             <div class="aside-card" id="unionProfileCard">
               <h3>১০নং সিধলা ইউনিয়ন পরিষদ</h3>
               <p>গৌরীপুর, ময়মনসিংহ</p>
-              <p><strong>প্রশাসক:</strong> নমুনা প্রশাসক<br><strong>ইউপি সচিব:</strong> নমুনা সচিব</p>
+              <p><strong>প্রশাসক:</strong> মাহফুজ ইবনে আয়ুব<br><strong>ইউপি সচিব:</strong> মোঃ সুজন মিয়া</p>
               <p><strong id="profileWardCount">৯</strong> ওয়ার্ড · <strong id="profileVillageCount">২৭</strong> গ্রাম</p>
               <p><strong>ডাকঘর:</strong> <span id="profilePostOffices"></span></p>
             </div>
-            <div class="aside-card aside-green"><span class="aside-icon">✓</span><h3>অ্যাকাউন্ট ছাড়াই আবেদন</h3><p>পরিকল্পিত সুবিধা; ডেটা গ্রহণ ও পরিচয় যাচাই এখনো চালু হয়নি।</p></div>
+            <div class="aside-card aside-green"><span class="aside-icon">✓</span><h3>অ্যাকাউন্ট ছাড়াই আবেদন</h3><p>নাগরিক অ্যাকাউন্ট খোলার প্রয়োজন নেই। আবেদন নম্বর ও মোবাইল দিয়ে অবস্থা দেখা যাবে।</p></div>
             <div class="aside-card"><h3>আবেদনের পর কী হবে?</h3><ul class="check-list"><li>একটি আবেদন নম্বর পাবেন।</li><li>নম্বর ও মোবাইল দিয়ে অবস্থা দেখতে পারবেন।</li><li>সচিব অথবা প্রশাসক/চেয়ারম্যান আবেদন অনুমোদন করতে পারবেন।</li><li>অনুমোদনের পর ইউনিয়ন পরিষদ থেকে সনদ সংগ্রহ করবেন।</li></ul></div>
             <div class="aside-card fee-card"><span>৳</span><div><strong>ফি সংক্রান্ত তথ্য</strong><p>ফি সংক্রান্ত নিয়ম কর্তৃপক্ষ যাচাই করার পর জানানো হবে।</p></div></div>
           </aside>
@@ -198,27 +201,27 @@
     <!-- TRACK -->
     <section class="page inner-page" id="trackPage">
       <div class="container narrow-container">
-        <div class="page-heading centered"><span class="section-kicker">আবেদনের অগ্রগতি</span><h1>আবেদন ট্র্যাক করুন</h1><p>আবেদন ট্র্যাকিংয়ের ডিজাইন; এই সংস্করণে কোনো তথ্য গ্রহণ করা হয় না।</p></div>
-        <div role="group" class="lookup-card" id="trackForm">
+        <div class="page-heading centered"><span class="section-kicker">আবেদনের অগ্রগতি</span><h1>আবেদন ট্র্যাক করুন</h1><p>আবেদন নম্বর ও আবেদন করার সময় ব্যবহৃত মোবাইল নম্বর দিয়ে অবস্থা দেখুন।</p></div>
+        <form class="lookup-card" id="trackForm">
           <div class="lookup-symbol">⌕</div>
-          <label class="field-label">আবেদন নম্বর <b>*</b><input disabled class="input-control" id="trackId" required placeholder="যেমন: SP-20261220-1001"></label>
-          <label class="field-label">আবেদনকারীর মোবাইল নম্বর <b>*</b><input disabled class="input-control" id="trackMobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></label>
+          <label class="field-label">আবেদন নম্বর <b>*</b><input class="input-control" id="trackId" required placeholder="যেমন: SP-20261222-0123456789ABCDEF01234567"></label>
+          <label class="field-label">আবেদনকারীর মোবাইল নম্বর <b>*</b><input class="input-control" id="trackMobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></label>
           <button class="btn btn-primary btn-large full-width" type="submit" disabled>আবেদনের অবস্থা দেখুন <span>→</span></button>
           <p class="privacy-hint">আপনার আবেদনের তথ্য সুরক্ষিত রাখতে আবেদন নম্বর ও মোবাইল—দুটিই প্রয়োজন।</p>
-        </div>
-        <div id="trackResult" class="result-slot"></div>
+        </form>
+        <div id="trackResult" class="result-slot" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- VERIFY -->
     <section class="page inner-page" id="verifyPage">
       <div class="container narrow-container">
-        <div class="page-heading centered"><span class="section-kicker">সনদের সত্যতা যাচাই</span><h1>সনদ যাচাই করুন</h1><p>সনদ যাচাইয়ের ডিজাইন; কোনো বাস্তব সনদ যাচাই করা হয় না।</p></div>
+        <div class="page-heading centered"><span class="section-kicker">সনদের সত্যতা যাচাই</span><h1>সনদ যাচাই করুন</h1><p>অনুমোদিত সনদ ইস্যু ও QR যাচাই সংযুক্ত হলে এখানে যাচাই করা যাবে।</p></div>
         <div role="group" class="lookup-card" id="verifyForm">
           <div class="lookup-symbol verify-symbol">✓</div>
           <label class="field-label">সনদ যাচাই নম্বর <b>*</b><input disabled class="input-control" id="verifyId" required placeholder="যেমন: SP-CERT-2026-1001"></label>
           <button class="btn btn-primary btn-large full-width" type="submit" disabled>যাচাই করুন <span>→</span></button>
-          <p class="privacy-hint" id="verifyHint">সনদ যাচাই বন্ধ আছে।</p>
+          <p class="privacy-hint" id="verifyHint">সনদ ইস্যু ও QR যাচাইয়ের সংযোগ এখনো প্রস্তুত হচ্ছে।</p>
         </div>
         <div id="verifyResult" class="result-slot"></div>
       </div>
@@ -230,12 +233,12 @@
         <div class="login-intro">
           <span class="section-kicker">কর্মকর্তা প্রবেশ</span>
           <h1>সেবা ব্যবস্থাপনা<br><em>ড্যাশবোর্ডে প্রবেশ করুন।</em></h1>
-          <p>পরিকল্পিত ইউনিয়নভিত্তিক ব্যবস্থাপনা। পাবলিক প্রিভিউতে কোনো কর্মকর্তা লগইন নেই।</p>
+          <p>অনুমোদিত কর্মকর্তারা নিজ নিজ ইউনিয়নের আবেদন পরিচালনা করবেন।</p>
           <div class="login-feature"><span>✓</span> ইউনিয়নভিত্তিক আলাদা অ্যাক্সেস</div>
           <div class="login-feature"><span>✓</span> দায়িত্ব অনুযায়ী অনুমতি</div>
           <div class="login-feature"><span>✓</span> আবেদন ও অনুমোদনের ইতিহাস</div>
         </div>
-        <div class="login-card"><div class="login-card-head"><div class="login-avatar">SP</div><h2>কর্মকর্তা প্যানেল</h2><p>শুধু বিচ্ছিন্ন পরীক্ষামূলক পরিবেশের জন্য</p></div><p class="demo-note">এই প্রিভিউতে কোনো লগইন বা পাসওয়ার্ড গ্রহণ করা হয় না। পুরোনো ব্রাউজারভিত্তিক লগইন সরানো হয়েছে।</p><a class="btn btn-outline full-width" href="online-admin/staff.html">কর্মকর্তা পরীক্ষার পৃষ্ঠা →</a><a class="btn btn-outline full-width" href="online-admin/index.html">কেন্দ্রীয় প্রশাসন পরীক্ষার পৃষ্ঠা →</a></div>
+        <div class="login-card"><div class="login-card-head"><div class="login-avatar">SP</div><h2>কর্মকর্তা প্যানেল</h2><p>নিরাপদ কর্মকর্তা লগইন</p></div><p class="demo-note">কর্মকর্তা লগইনের জন্য নির্ধারিত ইমেইল, পাসওয়ার্ড ও Authenticator যাচাই প্রয়োজন।</p><a class="btn btn-outline full-width" href="online-admin/staff.html">কর্মকর্তা পরীক্ষার পৃষ্ঠা →</a><a class="btn btn-outline full-width" href="online-admin/index.html">কেন্দ্রীয় প্রশাসন পরীক্ষার পৃষ্ঠা →</a></div>
       </div>
     </section>
 
@@ -246,13 +249,13 @@
       <div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div>
       <p>এক প্ল্যাটফর্মে সকল ইউনিয়নের ডিজিটাল সেবা।</p>
       <div class="footer-links"><a href="#" data-page="trackPage">আবেদন ট্র্যাক</a><a href="#" data-page="verifyPage">সনদ যাচাই</a><a href="#" data-page="staffLoginPage">কর্মকর্তা লগইন</a></div>
-      <small class="copyright">© ২০২৬ স্মার্ট প্রত্যয়ন · V4 ডিজাইন প্রিভিউ · বাস্তব সরকারি সেবা নয়</small>
+      <small class="copyright">© ২০২৬ স্মার্ট প্রত্যয়ন · স্মার্ট প্রত্যয়ন · ইউনিয়ন পরিষদের ডিজিটাল সেবা</small>
     </div>
   </footer>
 
   <div class="toast" id="toast"></div>
   <script src="assets/js/union-profile.js"></script>
-  
+  <script src="online-admin/config.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

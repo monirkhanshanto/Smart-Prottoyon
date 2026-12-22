@@ -298,3 +298,7 @@ textarea.input-control{resize:vertical;min-height:90px}
   .demo-watermark{color:rgba(185,75,65,.25)!important}
   .certificate-bottom{color:#a22922!important}
 }
+
+/* Secure online application additions */
+.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#applicationResult{margin-top:16px}#applicationResult .setup-message{margin:0}#applicationResult h3{margin:0 0 8px;color:#24634f}#applicationResult p{margin:0 0 10px}.application-number{display:inline-block;padding:10px 14px;border:1px dashed #4d8b75;border-radius:9px;background:#f2f8f5;color:#174f40;letter-spacing:.5px;font-size:18px}

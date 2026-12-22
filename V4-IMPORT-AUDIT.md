@@ -26,3 +26,11 @@ The V4 archive contains the public site (`index.html`), shared styles and script
 
 ## Status
 This is an audit record only. The V4 application source has **not** yet been imported into this repository branch. No Supabase database or live deployment was changed by this audit.
+
+
+## Live workflow staging update
+
+- Added an additive 009 migration for real citizen application records, union-scoped RLS, public directory/service RPCs, HMAC-based mobile tracking, rate limiting and independent Secretary/Administrator decisions.
+- Added public-applications and manage-staff Edge Function source. The staff function verifies JWT, active Super Admin enrollment and AAL2 before inviting or disabling users.
+- Updated V4 public application/tracking forms and staff/Super Admin UI. Citizen file uploads remain disabled until Storage controls are designed.
+- Not deployed to Supabase and not merged into main. Live database execution, Edge Function deployment, SMTP/redirect setup and runtime security tests remain pending.

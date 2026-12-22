@@ -14,7 +14,7 @@
 <script src="staff.js" defer></script>
 </head>
 <body>
-<div class="topline"><div class="container topline-inner"><span>স্মার্ট প্রত্যয়ন · কর্মকর্তা অনলাইন পরীক্ষা</span><span class="topline-right" id="connectionStatus">সংযোগ যাচাই হচ্ছে</span></div></div>
+<div class="topline"><div class="container topline-inner"><span>স্মার্ট প্রত্যয়ন · কর্মকর্তা প্যানেল</span><span class="topline-right" id="connectionStatus">সংযোগ যাচাই হচ্ছে</span></div></div>
 <header class="site-header"><div class="container header-inner">
   <a class="brand" href="../index.html"><span class="brand-mark">SP</span><span class="brand-copy"><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></span></a>
   <nav class="staff-nav" aria-label="অন্যান্য প্যানেল">
@@ -23,18 +23,18 @@
   </nav>
 </div></header>
 <main class="inner-page">
-<div class="container"><p class="demo-note"><strong>TEST ONLY:</strong> এই উৎসের কনফিগারেশন ইচ্ছাকৃতভাবে খালি। পাবলিক ওয়েবসাইটে লগইন নিষ্ক্রিয়; বাস্তব পরিচয় বা ব্যক্তিগত তথ্য ব্যবহার করবেন না।</p></div>
+
   <section id="authArea" class="container login-layout">
     <div class="login-intro">
-      <span class="section-kicker">V5 · TEST ONLY</span>
-      <h1>অনলাইন কর্মকর্তা<br><em>পরীক্ষামূলক প্যানেল।</em></h1>
-      <p>অনুমোদিত পরীক্ষামূলক কর্মকর্তা অ্যাকাউন্ট দিয়ে Supabase-এ কাল্পনিক কেস জমা ও সিদ্ধান্তের কার্যপ্রবাহ পরীক্ষা করুন।</p>
+      <span class="section-kicker">কর্মকর্তা প্রবেশ</span>
+      <h1>অনলাইন কর্মকর্তা<br><em>সেবা ব্যবস্থাপনা।</em></h1>
+      <p>নিজ ইউনিয়নের নাগরিক আবেদন দেখুন, পর্যালোচনা করুন এবং অনুমোদন বা বাতিল করুন।</p>
       <div class="login-feature"><span>✓</span> সচিব ও প্রশাসকের স্বাধীন সিদ্ধান্ত</div>
       <div class="login-feature"><span>✓</span> MFA ও ইউনিয়নভিত্তিক RLS</div>
-      <div class="login-feature"><span>✓</span> অভ্যন্তরীণ নমুনা রেকর্ড ও অডিট</div>
+      <div class="login-feature"><span>✓</span> আবেদন ও সিদ্ধান্তের অডিট ইতিহাস</div>
     </div>
     <div class="login-card">
-      <div class="login-card-head"><div class="login-avatar">SP</div><h2>পরীক্ষামূলক কর্মকর্তা লগইন</h2><p>পুরোনো ডেমো বা Super Admin এখানকার লগইন নয়</p></div>
+      <div class="login-card-head"><div class="login-avatar">SP</div><h2>কর্মকর্তা লগইন</h2><p>Super Admin এখানে কর্মকর্তা হিসেবে প্রবেশ করতে পারবেন না</p></div>
       <div class="setup-message" id="setupMessage" role="status">সেটআপ যাচাই হচ্ছে…</div>
       <form id="loginForm">
         <label class="field-label">ইমেইল<input disabled class="input-control" id="email" type="email" autocomplete="username" required placeholder="পরীক্ষামূলক অ্যাকাউন্টের ইমেইল"></label>
@@ -42,6 +42,16 @@
         <div class="password-wrap"><input disabled class="input-control" id="password" type="password" autocomplete="current-password" required><button type="button" class="btn btn-light btn-small" id="togglePassword">দেখুন</button></div>
         <button class="btn btn-primary btn-large full-width" type="submit" id="loginButton" disabled>লগইন করুন →</button>
       </form>
+      <div id="setPasswordPanel" class="hidden">
+        <h3>কর্মকর্তা অ্যাকাউন্ট সক্রিয় করুন</h3>
+        <p>নিজের জন্য নতুন পাসওয়ার্ড নির্ধারণ করুন। কমপক্ষে ১২ অক্ষর ব্যবহার করুন।</p>
+        <form id="setPasswordForm">
+          <label class="field-label">নতুন পাসওয়ার্ড<input class="input-control" id="newPassword" type="password" minlength="12" autocomplete="new-password" required></label>
+          <label class="field-label">পাসওয়ার্ড আবার লিখুন<input class="input-control" id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required></label>
+          <button class="btn btn-primary full-width" id="savePassword" type="submit">পাসওয়ার্ড সেট করুন</button>
+        </form>
+        <p id="passwordSetupMessage" class="login-error" role="status" aria-live="polite"></p>
+      </div>
       <div id="mfaPanel" class="hidden">
         <h3>দুই ধাপের যাচাই</h3>
         <p id="mfaInstruction">Authenticator অ্যাপের ৬ সংখ্যার কোড লিখুন।</p>
@@ -54,15 +64,15 @@
         <button class="btn btn-light full-width" id="cancelMfa" type="button">লগআউট</button>
       </div>
       <p class="login-error" id="authError" role="alert" aria-live="polite"></p>
-      <p class="demo-note">এই প্যানেলে কোনো নাম, মোবাইল, NID, ঠিকানা, ছবি, সরকারি সনদ বা পুরোনো ডেমো রেকর্ড সংরক্ষণ করা হবে না।</p>
+      <p class="demo-note">আপনার ইউনিয়নের নাগরিক আবেদনের তথ্য কেবল অনুমোদিত কর্মকর্তা দেখতে পারবেন।</p>
     </div>
   </section>
   <section id="dashboard" class="container hidden">
     <div class="dashboard-top">
-      <div><span class="section-kicker">V5 · TEST ONLY</span><h1>কর্মকর্তা ড্যাশবোর্ড</h1><p id="unionName"></p></div>
+      <div><span class="section-kicker">কর্মকর্তা ড্যাশবোর্ড</span><h1>কর্মকর্তা ড্যাশবোর্ড</h1><p id="unionName"></p></div>
       <div class="user-menu"><div class="user-avatar">SP</div><div><strong id="staffName"></strong><small id="staffRole"></small></div><button class="btn btn-light btn-small" id="logout">লগআউট</button></div>
     </div>
-    <div class="staff-warning" role="note"><strong>শুধু পরীক্ষামূলক তথ্য</strong> — কোনো বাস্তব নাগরিকের তথ্য বা আইনগত সনদ নয়। পুরোনো লোকাল ডেমো ও QR যাচাই আলাদা থাকবে।</div>
+    <div class="staff-warning" role="note"><strong>গোপনীয়তা:</strong> আবেদনকারীর ব্যক্তিগত তথ্য কেবল নিজ ইউনিয়নের অনুমোদিত কর্মকর্তারা দেখতে পারবেন।</div>
     <div class="dashboard-stats staff-stats">
       <div class="dash-stat"><small>তালিকায় মোট</small><strong id="total">—</strong></div>
       <div class="dash-stat"><small>অপেক্ষমাণ</small><strong id="pendingCount">—</strong></div>
@@ -70,38 +80,27 @@
       <div class="dash-stat"><small>অনুমোদিত</small><strong id="approvedCount">—</strong></div>
       <div class="dash-stat"><small>বাতিল</small><strong id="rejectedCount">—</strong></div>
     </div>
-    <div id="intakeCard" class="form-card staff-card hidden">
-      <div class="dashboard-toolbar"><div><h2>নতুন কাল্পনিক আবেদন</h2><p>১–৯৯৯৯ পর্যন্ত কাল্পনিক লেবেল দিন; কেস নম্বর পুনরাবৃত্ত হতে পারে, রেকর্ড আইডি আলাদা।</p></div></div>
-      <form id="caseForm" class="staff-intake">
-        <label class="field-label">সেবার ধরন<select class="input-control" id="service" required><option value="">সেবা নির্বাচন করুন</option></select></label>
-        <label class="field-label">কাল্পনিক কেস নম্বর<input class="input-control" id="caseNumber" type="number" min="1" max="9999" step="1" required placeholder="যেমন ১০১"></label>
-        <button class="btn btn-primary" type="submit" id="submitCase">আবেদন জমা দিন</button>
-      </form>
-    </div>
+    <div class="staff-warning"><strong>নাগরিক আবেদন:</strong> নাগরিকরা অ্যাকাউন্ট ছাড়াই অনলাইনে আবেদন করবেন। উদ্যোক্তা আবেদন তালিকা ও তথ্য যাচাই করবেন; সচিব ও প্রশাসক স্বাধীনভাবে পর্যালোচনা, অনুমোদন বা বাতিল করতে পারবেন।</div>
     <div class="form-card staff-card">
-      <div class="dashboard-toolbar"><div><h2>পরীক্ষামূলক আবেদন তালিকা</h2><p>সর্বশেষ ১০০টি কেস · উপরের গণনা এই তালিকার জন্য।</p></div>
+      <div class="dashboard-toolbar"><div><h2>নাগরিক আবেদন তালিকা</h2><p>সর্বশেষ ১০০টি আবেদন · শুধু আপনার ইউনিয়নের তথ্য।</p></div>
         <div class="staff-tools"><label class="field-label">অবস্থা<select class="input-control" id="statusFilter"><option value="">সব আবেদন</option><option value="pending">অপেক্ষমাণ</option><option value="reviewed">পর্যালোচিত</option><option value="approved">অনুমোদিত</option><option value="rejected">বাতিল</option></select></label><button class="btn btn-outline btn-small" id="refresh">রিফ্রেশ</button></div>
       </div>
       <p id="dashboardMessage" class="admin-msg staff-message" role="status" aria-live="polite"></p>
-      <div class="table-wrap"><table class="data-table staff-table"><thead><tr><th>কাল্পনিক কেস</th><th>সেবা</th><th>জমার সময়</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="applications"></tbody></table></div>
+      <div class="table-wrap"><table class="data-table staff-table"><thead><tr><th>আবেদন নম্বর</th><th>আবেদনকারী / মোবাইল</th><th>সেবা</th><th>জমার সময়</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="applications"></tbody></table></div>
       <div id="decisionPanel" class="staff-decision hidden" role="region" aria-labelledby="decisionTitle">
-        <h3 id="decisionTitle">বাতিল করার কারণ</h3><p id="decisionCase"></p>
+        <h3 id="decisionTitle">আবেদন বাতিলের কারণ</h3><p id="decisionCase"></p>
         <form id="rejectForm" class="staff-tools">
-          <label class="field-label">পরীক্ষামূলক কারণ<select id="rejectionCode" class="input-control" required><option value="">নির্বাচন করুন</option><option value="incomplete_test">অসম্পূর্ণ নমুনা</option><option value="invalid_test">অবৈধ নমুনা</option><option value="other_test">অন্যান্য পরীক্ষা</option></select></label>
+          <label class="field-label">কারণ লিখুন<textarea id="rejectReason" class="input-control" rows="3" maxlength="500" required placeholder="বাতিলের কারণ লিখুন"></textarea></label>
           <button id="rejectConfirm" class="btn btn-primary" type="submit">বাতিল নিশ্চিত করুন</button>
           <button id="cancelDecision" type="button" class="btn btn-light">ফিরে যান</button>
         </form>
       </div>
     </div>
-    <div class="form-card staff-card">
-      <div class="dashboard-toolbar"><div><h2>অভ্যন্তরীণ নমুনা রেকর্ড</h2><p>সর্বশেষ ৫০টি SAMPLE_ONLY রেকর্ড। কোনো প্রিন্ট বা QR সনদ তৈরি হয় না।</p></div></div>
-      <div class="table-wrap"><table class="data-table staff-table"><thead><tr><th>নমুনা রেফারেন্স</th><th>আবেদনের আইডি</th><th>তৈরির সময়</th><th>ধরন</th></tr></thead><tbody id="certificates"></tbody></table></div>
-    </div>
     <div id="auditCard" class="form-card staff-card hidden">
-      <div class="dashboard-toolbar"><div><h2>সাম্প্রতিক কার্যক্রম</h2><p>সর্বশেষ ৫০টি পরিবর্তন · সিদ্ধান্তদাতার অ্যাকাউন্ট আইডি সংরক্ষিত।</p></div></div>
-      <div class="table-wrap"><table class="data-table staff-table"><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>আবেদনের আইডি</th><th>অ্যাকাউন্ট আইডি</th></tr></thead><tbody id="audit"></tbody></table></div>
+      <div class="dashboard-toolbar"><div><h2>সাম্প্রতিক কার্যক্রম</h2><p>সর্বশেষ ৫০টি আবেদন ও সিদ্ধান্তের পরিবর্তন।</p></div></div>
+      <div class="table-wrap"><table class="data-table staff-table"><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>আবেদন</th><th>কার্যকারী</th></tr></thead><tbody id="audit"></tbody></table></div>
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div><p>Supabase অনলাইন পরীক্ষা · V5</p><small class="copyright">TEST ONLY — বাস্তব সরকারি ব্যবহারের জন্য নয়</small></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div><p>Supabase কর্মকর্তা প্যানেল</p><small class="copyright">স্মার্ট প্রত্যয়ন · কর্মকর্তা সেবা ব্যবস্থাপনা</small></div></footer>
 </body></html>

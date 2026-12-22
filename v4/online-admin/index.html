@@ -16,7 +16,7 @@
 <div class="topline"><div class="container topline-inner"><span>স্মার্ট প্রত্যয়ন · কেন্দ্রীয় প্রশাসন</span><span class="topline-right" id="connectionStatus">সংযোগ যাচাই হচ্ছে</span></div></div>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-mark">SP</span><span class="brand-copy"><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></span></a><a class="btn btn-outline" href="../index.html">V4 প্রিভিউ হোম</a></div></header>
 <main class="inner-page">
-<div class="container"><p class="demo-note"><strong>TEST ONLY:</strong> এই উৎসের কনফিগারেশন ইচ্ছাকৃতভাবে খালি। পাবলিক ওয়েবসাইটে লগইন নিষ্ক্রিয়; বাস্তব পরিচয় বা ব্যক্তিগত তথ্য ব্যবহার করবেন না।</p></div>
+
 <section id="authArea" class="container login-layout">
 <div class="login-intro"><span class="section-kicker">কেন্দ্রীয় প্রশাসন</span><h1>মূল অ্যাডমিন<br><em>ড্যাশবোর্ডে প্রবেশ করুন।</em></h1><p>অনুমোদিত Super Admin অ্যাকাউন্ট দিয়ে ইউনিয়নের প্রাথমিক অনলাইন তালিকা পরিচালনা করুন।</p><div class="login-feature"><span>✓</span> Supabase Auth</div><div class="login-feature"><span>✓</span> দুই ধাপের যাচাই (MFA)</div><div class="login-feature"><span>✓</span> ডেটাবেজের অনুমতি ও অডিট লগ</div></div>
 <div class="login-card">
@@ -39,16 +39,28 @@
 </div>
 </section>
 <section id="dashboard" class="container hidden">
-<div class="dashboard-top"><div><span class="section-kicker">কেন্দ্রীয় প্রশাসন</span><h1>Super Admin ড্যাশবোর্ড</h1><p>অনলাইন ইউনিয়ন রেজিস্ট্রি · প্রাথমিক সেটআপ</p></div><div class="user-menu"><div class="user-avatar">SA</div><div><strong id="adminName"></strong><small>Super Admin · MFA যাচাইকৃত</small></div><button class="btn btn-light btn-small" id="logout">লগআউট</button></div></div>
-<div class="setup-message">এখানে শুধু ইউনিয়নের প্রাথমিক তথ্য পরিচালিত হয়। আবেদন, প্রিন্ট এবং QR যাচাইয়ের অনলাইন ডেটাবেজ এখনো যুক্ত হয়নি।</div>
+<div class="dashboard-top"><div><span class="section-kicker">কেন্দ্রীয় প্রশাসন</span><h1>Super Admin ড্যাশবোর্ড</h1><p>ইউনিয়ন ও কর্মকর্তা ব্যবস্থাপনা</p></div><div class="user-menu"><div class="user-avatar">SA</div><div><strong id="adminName"></strong><small>Super Admin · MFA যাচাইকৃত</small></div><button class="btn btn-light btn-small" id="logout">লগআউট</button></div></div>
+<div class="setup-message">সক্রিয় ইউনিয়ন পরিচালনা করুন এবং দায়িত্ব অনুযায়ী কর্মকর্তা অ্যাকাউন্ট তৈরি বা বন্ধ করুন।</div>
 <div class="dashboard-stats"><div class="dash-stat"><small>মোট ইউনিয়ন</small><strong id="total">—</strong></div><div class="dash-stat"><small>সক্রিয়</small><strong id="activeCount">—</strong></div><div class="dash-stat"><small>অপেক্ষমাণ</small><strong id="pendingCount">—</strong></div><div class="dash-stat"><small>স্থগিত</small><strong id="suspendedCount">—</strong></div></div>
 <div class="form-card"><div class="dashboard-toolbar"><div><h2>ইউনিয়ন ব্যবস্থাপনা</h2><p>নতুন ইউনিয়ন অপেক্ষমাণ হিসেবে যোগ হবে।</p></div><button type="button" class="btn btn-outline btn-small" id="refresh">রিফ্রেশ</button></div>
 <form id="unionForm" class="admin-union-form"><label class="field-label">ইউনিয়ন পরিষদের নাম<input id="unionName" class="input-control" required maxlength="160"></label><label class="field-label">জেলা<input id="district" class="input-control" required maxlength="100"></label><label class="field-label">উপজেলা<input id="upazila" class="input-control" required maxlength="100"></label><button class="btn btn-primary" type="submit" id="addUnion">ইউনিয়ন যুক্ত করুন</button></form>
 <p id="dashboardMessage" class="admin-msg" role="status"></p>
 <div class="table-wrap"><table class="data-table"><thead><tr><th>ইউনিয়ন</th><th>জেলা / উপজেলা</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="unions"></tbody></table></div>
 </div>
+<div class="form-card">
+<div class="dashboard-toolbar"><div><h2>কর্মকর্তা ও ইউজার ব্যবস্থাপনা</h2><p>ইমেইল আমন্ত্রণের মাধ্যমে কর্মকর্তা অ্যাকাউন্ট তৈরি করুন।</p></div></div>
+<form id="staffForm" class="admin-union-form">
+<label class="field-label">কর্মকর্তার নাম<input id="staffDisplayName" class="input-control" required maxlength="120"></label>
+<label class="field-label">ইমেইল<input id="staffEmail" class="input-control" type="email" required autocomplete="off"></label>
+<label class="field-label">ভূমিকা<select id="staffRole" class="input-control" required><option value="entrepreneur">উদ্যোক্তা</option><option value="secretary">ইউপি সচিব</option><option value="administrator">প্রশাসক</option></select></label>
+<label class="field-label">ইউনিয়ন<select id="staffUnion" class="input-control" required><option value="">ইউনিয়ন নির্বাচন করুন</option></select></label>
+<button class="btn btn-primary" type="submit" id="createStaff">আমন্ত্রণ পাঠান</button>
+</form>
+<p id="staffMessage" class="admin-msg" role="status" aria-live="polite"></p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>নাম</th><th>ইমেইল</th><th>ভূমিকা</th><th>ইউনিয়ন</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+</div>
 <div class="form-card admin-audit"><div class="dashboard-toolbar"><div><h2>সাম্প্রতিক কার্যক্রম</h2><p>সর্বশেষ ২০টি ইউনিয়ন রেজিস্ট্রি পরিবর্তন</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>সময়</th><th>কার্যক্রম</th><th>ইউনিয়ন</th></tr></thead><tbody id="audit"></tbody></table></div></div>
 </section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div><p>অনলাইন অ্যাডমিন ভিত্তি · V4</p><small class="copyright">প্রাথমিক পরীক্ষামূলক সংস্করণ</small></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-mark">SP</span><div><strong>স্মার্ট প্রত্যয়ন</strong><small>SMART PROTTOYON</small></div></div><p>কেন্দ্রীয় প্রশাসন · V4</p><small class="copyright">কর্মকর্তা ব্যবস্থাপনা</small></div></footer>
 </body></html>

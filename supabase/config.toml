@@ -1,0 +1,7 @@
+# Edge Functions perform their own authentication and origin checks.
+# Public intake is anonymous by design; staff management verifies a real JWT + AAL2.
+[functions.public-applications]
+verify_jwt = false
+
+[functions.manage-staff]
+verify_jwt = false
