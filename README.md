@@ -1,19 +1,14 @@
-# স্মার্ট প্রত্যয়ন — GitHub Pages Public Preview
+# স্মার্ট প্রত্যয়ন — V4 Public Test Preview
 
-এটি GitHub Pages-এ প্রকাশের জন্য একটি নিরাপদ **পাবলিক প্রিভিউ প্যাকেজ**। এতে কেবল পরিচিতিমূলক হোমপেজ ও ২২টি সেবার ক্যাটালগ আছে।
+- Website: https://monirkhanshanto.github.io/Smart-Prottoyon/
+- Sample workspace: https://monirkhanshanto.github.io/Smart-Prottoyon/v4/sample-workspace.html
+- Full V4 development source and proposed Supabase migrations: [v4-foundation](https://github.com/monirkhanshanto/Smart-Prottoyon/tree/v4-foundation).
 
-## প্রকাশের নিয়ম
-1. ZIP Extract করুন।
-2. GitHub-এ একটি নতুন Public repository তৈরি করুন।
-3. এই ফোল্ডারের ভেতরের সব ফাইল repository-র root-এ Upload files দিয়ে আপলোড করুন।
-4. Commit changes করুন।
-5. Repository → Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save নির্বাচন করুন।
+## Published scope
+Public service catalogue (22 services), synthetic application submission and tracking, simulated union-specific staff decisions and simulated user management. Samples use localStorage in the current browser only, without names, addresses, identity numbers, email addresses or passwords. No real login, government service or certificate issuance is enabled.
 
-## গুরুত্বপূর্ণ সীমাবদ্ধতা
-- এটি **লাইভ আবেদন ব্যবস্থা নয়**। আবেদন ফরম, আবেদন ট্র্যাকিং, সনদ যাচাই, কর্মকর্তা লগইন ও ড্যাশবোর্ড ইচ্ছাকৃতভাবে অন্তর্ভুক্ত করা হয়নি।
-- কোনো নাগরিকের ব্যক্তিগত তথ্য এই প্রিভিউতে দেবেন না।
-- V4-এর পুরোনো লোকাল ডেমো লগইন, ডেমো পাসওয়ার্ড, ডেমো API/server, পরীক্ষামূলক SQL ও Supabase admin/staff প্যানেল এই পাবলিক প্যাকেজে রাখা হয়নি।
-- Supabase-এর TEST-ONLY V5 টেবিলকে বাস্তব নাগরিক আবেদন বা সরকারি সনদ হিসেবে ব্যবহার করা যাবে না।
-- বাস্তব সেবা চালুর আগে অনুমোদন, production database/API, server-side validation, RLS/JWT live testing, file privacy, audit, backup, QR verification এবং security review সম্পন্ন করতে হবে।
+## Backend release gate
+Supabase remains disconnected. No migration or Edge Function has been deployed by this release. Keep the live release gates closed until the existing Supabase project is authenticated, reviewed and backed up; the schema, access policies, role isolation, MFA, audit logging, invitation and privacy controls must be verified with authorized synthetic end-to-end tests. Do not run the proposed SQL on the production project blindly. Rotate any actual credentials that may have appeared in the original public archive/history. Do not store secrets in the repo.
 
-এই প্যাকেজটি ডিজাইন/সেবা-ক্যাটালগের পাবলিক প্রিভিউ; production release নয়।
+## Deployment
+This branch intentionally contains only the public frontend and tested synthetic workspace. GitHub Pages deploys main / (root). The development branch retains the full V4 foundation.
